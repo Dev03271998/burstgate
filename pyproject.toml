@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "burstgate"
+version = "0.1.0"
+description = "Burst weekly store P&L packs to managers as Excel attachments, re-reading every rendered file before anything is sent."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "burstgate contributors" }]
+dependencies = [
+    "openpyxl>=3.1,<4",
+    "jinja2>=3.1",
+    "typer>=0.12",
+    "rich>=13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+burstgate = "burstgate.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/burstgate"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".tmp"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error"]

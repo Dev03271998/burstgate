@@ -1,0 +1,10 @@
+/.tmp/
+/.venv/
+/dist/
+/build/
+__pycache__/
+*.egg-info/
+/.pytest_cache/
+/.ruff_cache/
+/burstgate-demo/
+/burstgate-work/
